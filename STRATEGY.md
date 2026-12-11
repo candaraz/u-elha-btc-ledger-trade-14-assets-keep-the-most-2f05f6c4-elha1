@@ -6,10 +6,10 @@ For each asset (ETH, SOL, RAY vs BTC), compare this 15-minute candle's close
 with the previous candle's close for the same asset, in exact integer basis
 points:
 
-- **Buy 100%** when the close fell by more than 100bp and the bot currently
-  holds nothing.
-- **Sell 100%** when the close rose by more than 100bp and the bot holds
-  that asset.
+- **Buy 100%** when the close fell by more than 100bp versus the previous
+  close and the bot currently holds nothing.
+- **Sell 100%** when the close has recovered to more than 100bp above the
+  dip that triggered the buy (the buy candle's close).
 - **Hold** otherwise.
 
 One position at a time; the bot is either fully in one asset or fully in BTC.
@@ -29,7 +29,12 @@ One position at a time; the bot is either fully in one asset or fully in BTC.
   fitted times, no practice-window schedule, no randomness — the bot is
   deterministic, so its two grading runs agree.
 
-## Practice-window result (official grade-local)
+## Practice-window result (official grade-local, process driver)
 
-- Score 1,017,486,689,081 pBTC; final BTC 1.030; worst drawdown 1.20%;
-  12 trades. Baseline hold scores 1,000,000,000,000 pBTC with no trades.
+- Score 1,043,911,444,078 pBTC; final BTC 1.0565; worst drawdown 1.20%;
+  14 trades (ETH 6, SOL 2, RAY 6); fees 0.0433 BTC. Baseline hold scores
+  1,000,000,000,000 pBTC with no trades. Two grade-local executions
+  reproduced byte for byte.
+- Variants tested and rejected on the same window: exit on a single-candle
+  rise over 100bp scored 1,024,036,441,079 pBTC with only 3 trades and a
+  4.42% drawdown — a higher-variance, less robust profile, so it was not kept.
