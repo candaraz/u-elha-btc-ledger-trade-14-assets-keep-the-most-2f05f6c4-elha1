@@ -35,7 +35,7 @@ rl.on("line", (line: string) => {
   const close = BigInt(String(candle.close ?? "0"));
   const prev = prevClose.get(asset);
   prevClose.set(asset, close);
-  if (prev === undefined || prev === 0n || close === 0n || open === 0n) {
+  if (prev === undefined || prev === 0n || close === 0n) {
     answer({ action: "hold" });
     return;
   }
